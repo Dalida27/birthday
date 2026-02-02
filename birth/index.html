@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Игорю 22 — от Камилы и Далиды</title>
+    <style>
+      :root {
+        --bg0: #070812;
+        --bg1: #0b1030;
+        --card: rgba(255, 255, 255, 0.06);
+        --card2: rgba(255, 255, 255, 0.1);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.7);
+        --ring: rgba(255, 255, 255, 0.22);
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        --radius: 22px;
+        --radius2: 16px;
+
+        --rainbow-1: #ff3b30;
+        --rainbow-2: #ff9500;
+        --rainbow-3: #ffd60a;
+        --rainbow-4: #34c759;
+        --rainbow-5: #0a84ff;
+        --rainbow-6: #bf5af2;
+
+        --maxw: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          "Noto Sans",
+          "Helvetica Neue",
+          sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+            1200px 800px at 15% 10%,
+            rgba(191, 90, 242, 0.22),
+            transparent 60%
+          ),
+          radial-gradient(
+            1100px 700px at 85% 15%,
+            rgba(10, 132, 255, 0.2),
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 600px at 45% 85%,
+            rgba(52, 199, 89, 0.18),
+            transparent 55%
+          ),
+          linear-gradient(180deg, var(--bg0), var(--bg1));
+        overflow-x: hidden;
+      }
+
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 22px 16px 90px;
+      }
+
+      /* Background sparkle */
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.55;
+        background-image: radial-gradient(
+            rgba(255, 255, 255, 0.35) 1px,
+            transparent 1px
+          ),
+          radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+        background-size:
+          26px 26px,
+          44px 44px;
+        background-position:
+          0 0,
+          10px 18px;
+        mix-blend-mode: screen;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: start;
+        margin-top: 8px;
+      }
+
+      .hero {
+        position: relative;
+        padding: 22px;
+        border-radius: var(--radius);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.04)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        opacity: 0.65;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 59, 48, 0.16),
+          rgba(255, 149, 0, 0.14),
+          rgba(255, 214, 10, 0.12),
+          rgba(52, 199, 89, 0.12),
+          rgba(10, 132, 255, 0.14),
+          rgba(191, 90, 242, 0.16)
+        );
+        filter: blur(18px);
+        pointer-events: none;
+      }
+
+      .hero > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        margin: 14px 0 8px;
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .sub {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 15.5px;
+        max-width: 66ch;
+      }
+
+      .ctaRow {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        padding: 11px 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease,
+          border-color 0.15s ease;
+        user-select: none;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      .btn:active {
+        transform: translateY(0px) scale(0.99);
+      }
+
+      .btnPrimary {
+        border: none;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 59, 48, 0.95),
+          rgba(255, 149, 0, 0.95),
+          rgba(255, 214, 10, 0.95),
+          rgba(52, 199, 89, 0.95),
+          rgba(10, 132, 255, 0.95),
+          rgba(191, 90, 242, 0.95)
+        );
+        color: rgba(10, 10, 18, 0.92);
+        box-shadow: 0 18px 40px rgba(191, 90, 242, 0.24);
+      }
+
+      .btnPrimary:hover {
+        transform: translateY(-1px) scale(1.01);
+      }
+
+      /* Flag button (icon) */
+      .flagBtn {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .flagBtn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .flag {
+        width: 34px;
+        height: 24px;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: linear-gradient(
+          180deg,
+          var(--rainbow-1) 0%,
+          var(--rainbow-1) 16.66%,
+          var(--rainbow-2) 16.66%,
+          var(--rainbow-2) 33.33%,
+          var(--rainbow-3) 33.33%,
+          var(--rainbow-3) 50%,
+          var(--rainbow-4) 50%,
+          var(--rainbow-4) 66.66%,
+          var(--rainbow-5) 66.66%,
+          var(--rainbow-5) 83.33%,
+          var(--rainbow-6) 83.33%,
+          var(--rainbow-6) 100%
+        );
+      }
+
+      /* Sections */
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 14px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .cardPad {
+        padding: 16px;
+      }
+
+      .cardTitle {
+        margin: 0 0 8px;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .small {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+        font-size: 14px;
+      }
+
+      /* Gallery */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .tile {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        min-height: 120px;
+        cursor: pointer;
+        transform: translateZ(0);
+
+        /* чтобы object-fit: contain смотрелся красиво */
+        display: grid;
+        place-items: center;
+      }
+
+      .tile img {
+        width: 100%;
+        height: 100%;
+
+        /* FIX 1: фото целиком, без обрезки */
+        object-fit: contain;
+
+        display: block;
+
+        /* стильный фон под "пустые поля" */
+        background: radial-gradient(
+          600px 260px at 50% 10%,
+          rgba(255, 255, 255, 0.12),
+          transparent 60%
+        );
+
+        filter: saturate(1.05) contrast(1.02);
+        transform: scale(1);
+        transition: transform 0.22s ease;
+      }
+
+      .tile:hover img {
+        transform: scale(1.02);
+      }
+
+      .tile::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          600px 200px at 50% 10%,
+          rgba(255, 255, 255, 0.25),
+          transparent 55%
+        );
+        opacity: 0.25;
+        pointer-events: none;
+      }
+
+      .span6 {
+        grid-column: span 6;
+      }
+      .span5 {
+        grid-column: span 5;
+      }
+      .span7 {
+        grid-column: span 7;
+      }
+      .span4 {
+        grid-column: span 4;
+      }
+      .span8 {
+        grid-column: span 8;
+      }
+
+      /* Gift интерактив */
+      .gift {
+        position: relative;
+        display: grid;
+        gap: 12px;
+      }
+
+      .giftBox {
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.04)
+        );
+        padding: 14px;
+        overflow: hidden;
+      }
+
+      .giftTopRow {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .meter {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .meter > div {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 59, 48, 0.95),
+          rgba(255, 149, 0, 0.95),
+          rgba(255, 214, 10, 0.95),
+          rgba(52, 199, 89, 0.95),
+          rgba(10, 132, 255, 0.95),
+          rgba(191, 90, 242, 0.95)
+        );
+        border-radius: 999px;
+        transition: width 0.35s ease;
+      }
+
+      .note {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+        font-size: 14px;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        place-items: center;
+        padding: 18px;
+        background: rgba(0, 0, 0, 0.62);
+        backdrop-filter: blur(10px);
+        z-index: 50;
+      }
+
+      .modal.open {
+        display: grid;
+      }
+
+      .modalBox {
+        width: min(920px, 100%);
+        border-radius: 22px;
+        overflow: hidden;
+        background: rgba(12, 12, 22, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: var(--shadow);
+      }
+
+      .modalTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .modalTitle {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .iconBtn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border-radius: 12px;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+
+      .modalImg {
+        width: 100%;
+        height: min(72vh, 640px);
+        object-fit: contain;
+        display: block;
+        background: radial-gradient(
+          600px 300px at 50% 20%,
+          rgba(255, 255, 255, 0.08),
+          transparent 60%
+        );
+      }
+
+      /* Effects canvas */
+      #fx {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 40;
+      }
+
+      /* Floating hearts (DOM) */
+      .heart {
+        position: fixed;
+        z-index: 45;
+        pointer-events: none;
+        font-size: 18px;
+        opacity: 0.95;
+        filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+        animation: floatUp 1.8s ease-in forwards;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(0.9);
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-140px) scale(1.25);
+          opacity: 0;
+        }
+      }
+
+      /* Footer bar */
+      .bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 12px 14px;
+        background: rgba(10, 10, 18, 0.55);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        z-index: 30;
+      }
+
+      .barInner {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .barText {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.25;
+      }
+
+      /* Responsive */
+      @media (max-width: 880px) {
+        header {
+          grid-template-columns: 1fr;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .flagBtn {
+          width: 54px;
+          height: 54px;
+          justify-self: start;
+        }
+
+        .gallery {
+          grid-template-columns: repeat(6, 1fr);
+        }
+
+        .span8,
+        .span7,
+        .span6,
+        .span5,
+        .span4 {
+          grid-column: span 6;
+        }
+
+        .tile {
+          min-height: 150px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .wrap {
+          padding-bottom: 98px;
+        }
+
+        .tile {
+          min-height: 140px;
+          border-radius: 16px;
+        }
+
+        .hero {
+          padding: 18px;
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .ctaRow {
+          align-items: stretch;
+        }
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .tile img {
+          transition: none;
+        }
+        .heart {
+          animation: none;
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <canvas id="fx"></canvas>
+
+    <div class="wrap">
+      <header>
+        <section class="hero">
+          <h1>Игорь, с 22-летием!</h1>
+          <p class="sub">
+            От Камилы и Далиды - с любовью, теплом и блёстками настроения.
+            Пусть этот год будет стильным, лёгким и очень твоим. Больше
+            вдохновения, любимых людей рядом и моментов, от которых внутри
+            становится светло.
+          </p>
+
+          <div class="ctaRow">
+            <button class="btn btnPrimary" id="openGift">
+              Открыть подарок
+            </button>
+            <button class="btn" id="scrollToPhotos">Смотреть фото</button>
+          </div>
+        </section>
+
+        <button class="flagBtn" id="prideBtn" title="Праздничный режим">
+          <span class="flag" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <section class="grid" id="content">
+        <article class="card">
+          <div class="cardPad">
+            <h2 class="cardTitle">Пожелание</h2>
+            <p class="small">
+              Игааа с днем рождения! Няшка вкусняшка моя🩷🩷🩷🩷🩷🩷🩷🩷🩷
+Желаю тебе всего всего самого самого наилучшего!
+Чтобы и путевки и здоровье были, и работа и отпуски роскошные были, больше преданных друзей, и из миллионов фанатов превратилось в миллиард. Конечно же чтобы у нашей сердцеедки нашелся тот самый достойный. Но самое главное Ига желаю тебе реального счастья, чтобы ты был никогда ни в чем не нуждался и оставался таким же хорошим бубусиком.  Я рада что мы с тобой познакомились в тинере, что Люда собрала на в одном месте и произошла та легендарная встреча. Я рада что мы общаемся даже после окончания стажки, что является редкостью. Рахмет тебе за все проведенное время месте, ты моя няша🩷🩷🩷🩷
+Я буду рада если каждый год буду видеть как ты растешь, и  для меня честь проводить такие важные дни рядом 🫶🏻🫶🏻🫶🏻🫶🏻💓💓💓💓
+            </p>
+          </div>
+
+          <div class="gallery" id="gallery">
+            <figure class="tile span7">
+              <img src="./1.jpeg" alt="Фото Игоря 1" loading="lazy" />
+            </figure>
+            <figure class="tile span5">
+              <img src="./2.jpeg" alt="Фото Игоря 2" loading="lazy" />
+            </figure>
+            <figure class="tile span6">
+              <img src="./3.jpeg" alt="Фото Игоря 3" loading="lazy" />
+            </figure>
+            <figure class="tile span6">
+              <img src="./4.jpeg" alt="Фото Игоря 4" loading="lazy" />
+            </figure>
+            <figure class="tile span4">
+              <img src="./5.jpeg" alt="Фото Игоря 5" loading="lazy" />
+            </figure>
+            <figure class="tile span8">
+              <img src="./6.jpeg" alt="Фото Игоря 6" loading="lazy" />
+            </figure>
+            <figure class="tile span6">
+              <img src="./7.jpeg" alt="Фото Игоря 7" loading="lazy" />
+            </figure>
+            <figure class="tile span6">
+              <img src="./8.jpeg" alt="Фото Игоря 8" loading="lazy" />
+            </figure>
+          </div>
+        </article>
+
+        <aside class="card">
+          <div class="cardPad gift">
+            <h2 class="cardTitle">Интерактив</h2>
+
+            <div class="giftBox">
+              <div class="giftTopRow">
+                <div class="tag">Уровень праздника</div>
+                <div class="tag" id="modeLabel">обычный</div>
+              </div>
+
+              <div style="height: 10px"></div>
+
+              <div class="meter" aria-label="Уровень праздника">
+                <div id="meterFill"></div>
+              </div>
+
+              <div style="height: 12px"></div>
+
+              <p class="note" id="note">
+                Нажми на радужную кнопку сверху справа — включится
+                “праздничный режим”: фейерверки, конфетти и сердечки.
+              </p>
+
+              <div style="height: 12px"></div>
+
+              <button class="btn" id="boost">Добавить ещё блеска</button>
+            </div>
+
+            <div class="giftBox">
+              <h3 class="cardTitle" style="margin-bottom: 6px">Тост</h3>
+              <p class="small" style="margin: 0">
+                За 22 — чтобы было больше “вау”, меньше “надо”, и всегда
+                находились люди, с которыми можно быть собой. Ты тот самый человек, который превращает обычный день в
+              “событие”. Продолжай сиять.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modalBox">
+        <div class="modalTop">
+          <p class="modalTitle" id="modalTitle">Фото</p>
+          <button class="iconBtn" id="closeModal">Закрыть</button>
+        </div>
+        <img class="modalImg" id="modalImg" alt="" />
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="barInner">
+        <div class="barText">Игорь, с 22-летием! От Камилы и Далиды.</div>
+        <button class="btn" id="quickFx">Запустить фейерверк</button>
+      </div>
+    </div>
+
+    <script>
+      const prideBtn = document.getElementById("prideBtn");
+      const quickFx = document.getElementById("quickFx");
+      const openGift = document.getElementById("openGift");
+      const boost = document.getElementById("boost");
+      const scrollToPhotos = document.getElementById("scrollToPhotos");
+
+      const modeLabel = document.getElementById("modeLabel");
+      const meterFill = document.getElementById("meterFill");
+      const note = document.getElementById("note");
+
+      const gallery = document.getElementById("gallery");
+      const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modalImg");
+      const modalTitle = document.getElementById("modalTitle");
+      const closeModal = document.getElementById("closeModal");
+
+      const canvas = document.getElementById("fx");
+      const ctx = canvas.getContext("2d");
+
+      let W = 0;
+      let H = 0;
+
+      function resize() {
+        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        W = Math.floor(window.innerWidth);
+        H = Math.floor(window.innerHeight);
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        canvas.style.width = W + "px";
+        canvas.style.height = H + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+
+      // ----- Modal gallery -----
+      async function openModal(src, alt) {
+        modal.classList.add("open");
+        modalTitle.textContent = alt || "Фото";
+        modalImg.alt = alt || "Фото";
+
+        // FIX 2: гарантируем, что картинка загрузится и при повторных открытиях
+        modalImg.src = "";
+        modalImg.removeAttribute("src");
+        modalImg.src = src;
+
+        try {
+          if (modalImg.decode) await modalImg.decode();
+        } catch {
+          // ignore
+        }
+      }
+
+      function close() {
+        modal.classList.remove("open");
+        modalImg.src = "";
+        modalImg.removeAttribute("src");
+        modalImg.alt = "";
+      }
+
+      closeModal.addEventListener("click", close);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) close();
+      });
+
+      modalImg.addEventListener("click", (e) => e.stopPropagation());
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+      });
+
+      gallery.addEventListener("click", (e) => {
+        const img = e.target.closest("img");
+        if (!img) return;
+        openModal(img.src, img.alt);
+      });
+
+      // ----- Hearts -----
+      function spawnHeart(x, y) {
+        const el = document.createElement("div");
+        el.className = "heart";
+
+        const hearts = ["❤", "💖", "💘", "💗", "💜", "💙", "💚", "💛", "🧡"];
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${14 + Math.random() * 18}px`;
+
+        const hue = Math.floor(Math.random() * 360);
+        el.style.color = `hsl(${hue} 90% 65%)`;
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+
+      let prideMode = false;
+
+      // ----- Confetti/Fireworks particles -----
+      const particles = [];
+      const gravity = 0.06;
+
+      function rnd(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function makeBurst(cx, cy, power = 1) {
+        const count = Math.floor(rnd(70, 120) * power);
+        for (let i = 0; i < count; i++) {
+          const a = rnd(0, Math.PI * 2);
+          const sp = rnd(2.2, 6.4) * power;
+          const hue = Math.floor(rnd(0, 360));
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - rnd(0, 1.2) * power,
+            life: Math.floor(rnd(40, 78)),
+            size: rnd(1.5, 3.6),
+            hue,
+            rot: rnd(0, Math.PI * 2),
+            vr: rnd(-0.2, 0.2),
+            type: Math.random() < 0.25 ? "confetti" : "spark",
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= 1;
+
+          p.vy += gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+
+          const t = Math.max(0, p.life / 78);
+          const alpha = Math.min(1, t + 0.15);
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+
+          if (p.type === "confetti") {
+            ctx.fillStyle = `hsla(${p.hue} 92% 62% / ${alpha})`;
+            ctx.fillRect(-p.size * 2, -p.size, p.size * 4, p.size * 2);
+          } else {
+            ctx.beginPath();
+            ctx.fillStyle = `hsla(${p.hue} 95% 70% / ${alpha})`;
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+
+          if (p.life <= 0 || p.y > H + 80 || p.x < -80 || p.x > W + 80) {
+            particles.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+
+      // ----- Pride mode toggles -----
+      function setMeter(val) {
+        meterFill.style.width = `${Math.max(0, Math.min(100, val))}%`;
+      }
+
+      let partyLevel = 10;
+      setMeter(partyLevel);
+
+      function enablePrideMode() {
+        prideMode = true;
+        modeLabel.textContent = "праздничный";
+        partyLevel = Math.max(partyLevel, 70);
+        setMeter(partyLevel);
+        note.textContent =
+          "Праздничный режим включён: кликай по экрану — будут сердечки. " +
+          "Фейерверки можно запускать кнопками.";
+
+        makeBurst(W * 0.5, H * 0.22, 1.25);
+        makeBurst(W * 0.25, H * 0.28, 1.05);
+        makeBurst(W * 0.75, H * 0.3, 1.05);
+
+        for (let i = 0; i < 14; i++) {
+          spawnHeart(rnd(30, W - 30), rnd(H * 0.55, H - 40));
+        }
+      }
+
+      function disablePrideMode() {
+        prideMode = false;
+        modeLabel.textContent = "обычный";
+        partyLevel = Math.min(partyLevel, 25);
+        setMeter(partyLevel);
+        note.textContent =
+          "Нажми на радужную кнопку сверху справа — включится " +
+          "“праздничный режим”: фейерверки, конфетти и сердечки.";
+      }
+
+      prideBtn.addEventListener("click", () => {
+        if (!prideMode) enablePrideMode();
+        else disablePrideMode();
+      });
+
+      window.addEventListener("pointerdown", (e) => {
+        if (!prideMode) return;
+        spawnHeart(e.clientX, e.clientY);
+        if (Math.random() < 0.25) makeBurst(e.clientX, e.clientY, 0.7);
+      });
+
+      function runFirework() {
+        const x = rnd(W * 0.2, W * 0.8);
+        const y = rnd(H * 0.18, H * 0.42);
+        makeBurst(x, y, 1.05);
+
+        if (prideMode) {
+          for (let i = 0; i < 6; i++) {
+            spawnHeart(x + rnd(-70, 70), y + rnd(20, 120));
+          }
+        }
+      }
+
+      quickFx.addEventListener("click", runFirework);
+
+      openGift.addEventListener("click", () => {
+        enablePrideMode();
+
+        const seq = [
+          { x: 0.2, y: 0.25, p: 1.05, delay: 120 },
+          { x: 0.8, y: 0.27, p: 1.05, delay: 240 },
+          { x: 0.5, y: 0.22, p: 1.35, delay: 360 },
+        ];
+
+        seq.forEach((s) => {
+          setTimeout(() => makeBurst(W * s.x, H * s.y, s.p), s.delay);
+        });
+
+        partyLevel = 100;
+        setMeter(partyLevel);
+      });
+
+      boost.addEventListener("click", () => {
+        partyLevel = Math.min(100, partyLevel + 15);
+        setMeter(partyLevel);
+        runFirework();
+      });
+
+      scrollToPhotos.addEventListener("click", () => {
+        const firstTile = document.querySelector(".tile");
+        if (!firstTile) return;
+        firstTile.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      window.addEventListener(
+        "error",
+        (e) => {
+          const t = e.target;
+          if (t && t.tagName === "IMG") {
+            t.style.display = "none";
+            const tile = t.closest(".tile");
+            if (tile) {
+              tile.style.minHeight = "140px";
+              tile.style.display = "grid";
+              tile.style.placeItems = "center";
+              tile.style.padding = "14px";
+              tile.innerHTML =
+                '<div style="color: rgba(255,255,255,0.75); font-size: 13px; text-align:center; line-height:1.35">' +
+                "Добавь фото рядом с html (например 1.jpeg) и обнови страницу" +
+                "</div>";
+            }
+          }
+        },
+        true
+      );
+    </script>
+  </body>
+</html>
